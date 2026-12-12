@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Partnership Application</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="form-bg" data-page="partnership_apply">
+<div class="page-wrapper">
+    <section class="form-container form-wide">
+        <h1 class="section-title">Partner with Vendora</h1>
+        <p class="text-center-desc">Supplier and delivery applications ask for different details. Choose one, then attach each document in its own field.</p>
+
+        <div id="rolePicker" class="service-grid">
+            <a class="service-card" href="/Vendora/templates/partnership/apply.html?type=supplier">
+                <div class="service-card__media"><img src="/Vendora/images/Supplier.jpg" alt=""></div>
+                <h3>Supplier</h3>
+                <p>Business registration, bank details, and a product catalog.</p>
+            </a>
+            <a class="service-card" href="/Vendora/templates/partnership/apply.html?type=delivery">
+                <div class="service-card__media"><img src="/Vendora/images/Delivery.jpg" alt=""></div>
+                <h3>Delivery personnel</h3>
+                <p>Vehicle, driving licence, and a photo of the vehicle.</p>
+            </a>
+        </div>
+
+        <form class="card hidden" id="partnershipApplyForm" enctype="multipart/form-data">
+            <input type="hidden" id="type" name="type" value="">
+            <div class="form-grid">
+                <div class="form-group"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name" pattern="[A-Za-z\s.'-]{3,}"></div>
+                <div class="form-group"><label for="nic">NIC number</label><input id="nic" name="nic" type="text" required pattern="^([0-9]{9}[VvXx]|[0-9]{12})$" title="9 digits with V/X, or 12 digits"></div>
+                <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+                <div class="form-group"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="07XXXXXXXX"></div>
+                <div class="form-group"><label for="emergencyName">Emergency contact name</label><input id="emergencyName" name="emergencyName" type="text" required></div>
+                <div class="form-group"><label for="emergencyPhone">Emergency phone</label><input id="emergencyPhone" name="emergencyPhone" type="tel" required placeholder="Different from your phone"></div>
+            </div>
+
+            <h3>Address</h3>
+            <div class="form-grid">
+                <div class="form-group"><label for="addressLine1">Address line 1</label><input id="addressLine1" name="addressLine1" type="text" required></div>
+                <div class="form-group"><label for="addressLine2">Address line 2</label><input id="addressLine2" name="addressLine2" type="text"></div>
+                <div class="form-group"><label for="city">City</label><input id="city" name="city" type="text" required></div>
+                <div class="form-group">
+                    <label for="province">Province</label>
+                    <select id="province" name="province" required>
+                        <option value="">Select province</option>
+                        <option value="central">Central</option>
+                        <option value="eastern">Eastern</option>
+                        <option value="northCentral">North Central</option>
+                        <option value="northern">Northern</option>
+                        <option value="northWestern">North Western</option>
+                        <option value="sabaragamuwa">Sabaragamuwa</option>
+                        <option value="southern">Southern</option>
+                        <option value="uva">Uva</option>
+                        <option value="western">Western</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="district">District</label>
+                    <select id="district" name="district" required>
+                        <option value="">Select district</option>
+                    </select>
+                </div>
+                <div class="form-group"><label for="postalCode">Postal code</label><input id="postalCode" name="postalCode" type="text" inputmode="numeric" pattern="[0-9]{5}" title="5 digit postal code"></div>
+            </div>
+
+            <div id="supplierFields">
+                <h3>Business</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="businessName">Registered business name</label><input id="businessName" name="businessName" type="text"></div>
+                    <div class="form-group"><label for="registrationNo">Business registration number</label><input id="registrationNo" name="registrationNo" type="text"></div>
+                    <div class="form-group"><label for="yearsOperating">Years operating</label><input id="yearsOperating" name="yearsOperating" type="number" min="0" max="80"></div>
+                    <div class="form-group"><label for="categories">Product categories</label><input id="categories" name="categories" type="text" placeholder="Skincare, Haircare"></div>
+                    <div class="form-group"><label for="bankName">Bank</label><input id="bankName" name="bankName" type="text"></div>
+                    <div class="form-group"><label for="bankBranch">Branch</label><input id="bankBranch" name="bankBranch" type="text"></div>
+                    <div class="form-group"><label for="accountName">Account name</label><input id="accountName" name="accountName" type="text"></div>
+                    <div class="form-group"><label for="accountNo">Account number</label><input id="accountNo" name="accountNo" type="text" inputmode="numeric"></div>
+                </div>
+                <h3>Documents</h3>
+                <p class="text-muted">Attach each file separately. PDF, JPG, or PNG, up to 5 MB.</p>
+                <div class="form-group"><label for="nicFront">NIC — front</label><input id="nicFront" name="nicFront" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
+                <div class="form-group"><label for="nicBack">NIC — back</label><input id="nicBack" name="nicBack" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
+                <div class="form-group"><label for="businessRegistration">Business registration certificate</label><input id="businessRegistration" name="businessRegistration" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
+                <div class="form-group"><label for="productCatalog">Product catalog or price list</label><input id="productCatalog" name="productCatalog" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
+            </div>
+
+            <div id="deliveryFields" class="hidden">
+                <h3>Vehicle and licence</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="vehicleType">Vehicle type</label>
+                        <select id="vehicleType" name="vehicleType">
+                            <option value="">Select</option>
+                            <option value="Motorcycle">Motorcycle</option>
+                            <option value="Three-wheeler">Three-wheeler</option>
+                            <option value="Car">Car</option>
+                            <option value="Van">Van</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="vehicleModel">Make and model</label><input id="vehicleModel" name="vehicleModel" type="text"></div>
+                    <div class="form-group"><label for="vehiclePlate">Plate number</label><input id="vehiclePlate" name="vehiclePlate" type="text" placeholder="WP CAB-1234"></div>
+                    <div class="form-group"><label for="licenseNo">Driving licence number</label><input id="licenseNo" name="licenseNo" type="text"></div>
+                    <div class="form-group"><label for="licenseExpiry">Licence expiry</label><input id="licenseExpiry" name="licenseExpiry" type="date"></div>
+                </div>
+                <h3>Documents</h3>
+                <p class="text-muted">Attach each file separately. PDF, JPG, or PNG, up to 5 MB.</p>
+                <div class="form-group"><label for="dNicFront">NIC — front</label><input id="dNicFront" name="nicFront" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled></div>
+                <div class="form-group"><label for="dNicBack">NIC — back</label><input id="dNicBack" name="nicBack" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled></div>
+                <div class="form-group"><label for="drivingLicense">Driving licence</label><input id="drivingLicense" name="drivingLicense" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled></div>
+                <div class="form-group"><label for="revenueLicense">Vehicle revenue licence</label><input id="revenueLicense" name="revenueLicense" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled></div>
+                <div class="form-group"><label for="vehiclePhoto">Photo of the vehicle</label><input id="vehiclePhoto" name="vehiclePhoto" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled></div>
+                <div class="form-group"><label for="profilePhoto">Your photo</label><input id="profilePhoto" name="profilePhoto" type="file" accept=".jpg,.jpeg,.png,.webp" disabled></div>
+            </div>
+
+            <div class="form-group"><label for="notes">Anything else we should know</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+            <button type="submit" class="btn btn-primary w-full">Submit application</button>
+        </form>
+        <p id="applyStatus" class="form-status"></p>
+        <p class="text-center mt-2"><a href="/Vendora/">← Back to Home</a></p>
+    </section>
+</div>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/form2.js"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

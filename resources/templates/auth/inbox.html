@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Inbox</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="form-bg">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title">Vendora inbox</h1>
+        <p class="text-center-desc">Account messages are stored here. If mail delivery is configured, the same message is also sent to your email.</p>
+        <form class="card" id="inboxForm">
+            <label for="email">Email address</label>
+            <input id="email" type="email" required autocomplete="email" placeholder="example@email.com">
+            <button type="submit" class="btn btn-primary">Show messages</button>
+        </form>
+        <div id="messages"></div>
+        <p class="text-center mt-2"><a href="/Vendora/templates/auth/login.html">Back to sign in</a></p>
+    </section>
+</div>
+<script>
+    const form = document.getElementById("inboxForm");
+    const emailInput = document.getElementById("email");
+    const list = document.getElementById("messages");
+    emailInput.value = new URLSearchParams(location.search).get("email") || "";
+
+    async function load(email) {
+        list.innerHTML = "<p>Loading messages…</p>";
+        const res = await fetch("/Vendora/api/messages?email=" + encodeURIComponent(email));
+        const data = await res.json().catch(() => []);
+        if (!res.ok) {
+            list.innerHTML = `<p>${data.error || "Could not load messages."}</p>`;
+            return;
+        }
+        if (!data.length) {
+            list.innerHTML = "<p>No messages for that email yet.</p>";
+            return;
+        }
+        list.innerHTML = data.map(message => `
+            <article class="card">
+                <p><strong>${message.subject}</strong></p>
+                <p class="verify-note">${message.delivered ? "Also sent to your email." : "Kept in Vendora because email delivery is not configured."}</p>
+                <div>${message.body}</div>
+            </article>
+        `).join("");
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        load(emailInput.value.trim());
+    });
+    if (emailInput.value) load(emailInput.value.trim());
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Account Settings</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="form-bg">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title-sm text-center">Account Settings</h1>
+        <div class="account-grid">
+            <nav class="account-nav" id="accountNav"></nav>
+            <div class="card">                <form id="settingsForm">
+                    <div class="form-group"><label for="language">Language</label><select id="language"><option value="English">English</option><option value="Sinhala">Sinhala</option></select></div>
+                    <div class="form-group"><label for="notifications">Email Notifications</label><select id="notifications"><option value="all">All updates</option><option value="orders">Orders only</option><option value="none">None</option></select></div>
+                    <div class="form-group flex-checkbox"><input type="checkbox" id="marketing"><label for="marketing">Receive promotional offers</label></div>
+                    <p id="settingsStatus" class="form-status"></p>
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </form></div>
+        </div>
+    </section>
+</div>
+<script src="/Vendora/js/vendora-api.js?v=2"></script>
+<script src="/Vendora/js/vendora-store.js?v=3"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const page = 'settings';
+  const links = [
+    { href: 'profile.html', icon: 'fa-user', label: 'Profile' },
+    { href: 'settings.html', icon: 'fa-gear', label: 'Settings' },
+    { href: 'payment.html', icon: 'fa-credit-card', label: 'Payment Methods' },
+    { href: 'update_password.html', icon: 'fa-key', label: 'Change Password' },
+    { href: 'verify_password.html', icon: 'fa-shield', label: 'Verify Password' }
+  ];
+  document.getElementById('accountNav').innerHTML = links.map(l =>
+    '<a href="' + l.href + '"' + (page === l.href.replace('.html','') ? ' class="active"' : '') + ' aria-label="' + l.label + '"><i class="fas ' + l.icon + '" aria-hidden="true"></i><span class="nav-label">' + l.label + '</span></a>'
+  ).join('');
+
+  const status = document.getElementById('settingsStatus');
+  const user = VendoraStore.getUser();
+  if (!user?.token) {
+    status.textContent = 'Sign in to save settings.';
+    return;
+  }
+  document.getElementById('language').value = user.language || 'English';
+  document.getElementById('notifications').value = user.notificationPreference || 'all';
+  document.getElementById('marketing').checked = user.marketingOffers !== false;
+  document.getElementById('settingsForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = event.target.querySelector('[type="submit"]');
+    button.disabled = true;
+    try {
+      const updated = await VendoraApi.put('/users/' + encodeURIComponent(user.id), {
+        language: document.getElementById('language').value,
+        notificationPreference: document.getElementById('notifications').value,
+        marketingOffers: document.getElementById('marketing').checked
+      });
+      localStorage.setItem('loggedInUser', JSON.stringify({ ...user, ...updated, token: user.token }));
+      status.textContent = 'Settings saved.';
+    } catch (err) {
+      status.textContent = err.message || 'Could not save settings.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+});
+</script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

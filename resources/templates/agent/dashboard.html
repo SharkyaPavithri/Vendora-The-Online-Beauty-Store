@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Agent Dashboard</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="app-body">
+<div class="app-shell" data-app="agent" data-page="dashboard">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+        <main class="page">
+            <section class="hero" aria-label="Delivery welcome banner">
+                <video id="heroVideo" muted loop playsinline>
+                    <source src="/Vendora/images/delivery-banner.mp4" type="video/mp4">
+                </video>
+            </section>
+            <h1 class="section-title-sm">Delivery Dashboard</h1>
+            <p class="text-muted">Manage your delivery assignments and updates.</p>
+            <div class="stat-grid">
+                <div class="stat-card"><span class="stat-label">Assigned</span><strong class="stat-value" data-stat="assigned">—</strong></div>
+                <div class="stat-card"><span class="stat-label">Out for delivery</span><strong class="stat-value" data-stat="shipped">—</strong></div>
+                <div class="stat-card"><span class="stat-label">Delivered</span><strong class="stat-value" data-stat="delivered">—</strong></div>
+            </div>
+            <div class="quick-links mt-2">
+                <a href="/Vendora/templates/agent/assignments.html" class="quick-link-card"><i class="fas fa-list-check"></i><span>Assignments</span></a>
+                <a href="/Vendora/templates/agent/notification.html" class="quick-link-card"><i class="fas fa-bell"></i><span>Notifications</span></a>
+                <a href="/Vendora/shop" class="quick-link-card"><i class="fas fa-store"></i><span>Store</span></a>
+            </div>
+        </main>
+    </div>
+</div>
+<footer class="panel-footer"><p>© Vendora · <a href="/Vendora/">Back to store</a> · <a href="/Vendora/html/service.html">Support</a></p></footer>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

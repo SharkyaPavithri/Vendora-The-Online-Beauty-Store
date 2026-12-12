@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Payment Methods</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="form-bg">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title-sm text-center">Payment Methods</h1>
+        <div class="account-grid">
+            <nav class="account-nav" id="accountNav"></nav>
+            <div class="card">
+                <h3>How you pay</h3>
+                <p>Vendora does not store card numbers. Choose a method when you check out.</p>
+                <div class="payment-method-card mb-2-sm">
+                    <p><i class="fas fa-credit-card"></i> <strong>Card</strong></p>
+                    <p class="text-muted">Entered on the checkout page for that order</p>
+                </div>
+                <div class="payment-method-card mb-2-sm">
+                    <p><i class="fas fa-money-bill-wave"></i> <strong>Cash on delivery</strong></p>
+                    <p class="text-muted">Pay the courier when the order arrives</p>
+                </div>
+                <a class="btn btn-primary" href="/Vendora/templates/guest/checkout.html">Go to checkout</a>
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const page = 'payment';
+  const links = [
+    { href: 'profile.html', icon: 'fa-user', label: 'Profile' },
+    { href: 'settings.html', icon: 'fa-gear', label: 'Settings' },
+    { href: 'payment.html', icon: 'fa-credit-card', label: 'Payment Methods' },
+    { href: 'update_password.html', icon: 'fa-key', label: 'Change Password' },
+    { href: 'verify_password.html', icon: 'fa-shield', label: 'Verify Password' }
+  ];
+  document.getElementById('accountNav').innerHTML = links.map(l =>
+    '<a href="' + l.href + '"' + (page === l.href.replace('.html','') ? ' class="active"' : '') + ' aria-label="' + l.label + '"><i class="fas ' + l.icon + '" aria-hidden="true"></i><span class="nav-label">' + l.label + '</span></a>'
+  ).join('');
+});
+</script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

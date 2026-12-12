@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Admin Dashboard</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="app-body">
+<div class="app-shell" data-app="admin" data-page="dashboard">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+        <main class="page">
+            <section class="hero" aria-label="Admin welcome banner">
+                <img src="/Vendora/images/delivery-banner-2.png" alt="Beauty, delivered to your door">
+            </section>
+            <h1 class="section-title-sm">Admin Dashboard</h1>
+            <p class="text-muted">Overview of store performance and operations.</p>
+
+            <div class="stat-grid mt-2">
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div><span class="stat-label">Users</span><strong class="stat-value" data-stat="users">—</strong></div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-store"></i></div><div><span class="stat-label">Suppliers</span><strong class="stat-value" data-stat="suppliers">—</strong></div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-motorcycle"></i></div><div><span class="stat-label">Delivery Staff</span><strong class="stat-value" data-stat="delivery">—</strong></div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-shopping-cart"></i></div><div><span class="stat-label">Orders</span><strong class="stat-value" data-stat="orders">—</strong></div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-money-bill"></i></div><div><span class="stat-label">Revenue</span><strong class="stat-value" data-stat="revenue">—</strong></div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div><div><span class="stat-label">Low Stock</span><strong class="stat-value" data-stat="lowStock">—</strong></div></div>
+            </div>
+
+            <div class="quick-links mt-4">
+                <a href="/Vendora/templates/admin/orders.html" class="quick-link-card"><i class="fas fa-shopping-cart"></i><span>Orders</span></a>
+                <a href="/Vendora/templates/admin/products.html" class="quick-link-card"><i class="fas fa-box"></i><span>Products</span></a>
+                <a href="/Vendora/templates/admin/partnership_requests.html" class="quick-link-card"><i class="fas fa-handshake"></i><span>Partnerships</span></a>
+                <a href="/Vendora/templates/admin/purchase_orders.html" class="quick-link-card"><i class="fas fa-file-invoice"></i><span>Purchasing</span></a>
+                <a href="/Vendora/templates/admin/deliveries.html" class="quick-link-card"><i class="fas fa-truck"></i><span>Deliveries</span></a>
+                <a href="/Vendora/templates/admin/customers.html" class="quick-link-card"><i class="fas fa-users"></i><span>Customers</span></a>
+            </div>
+
+            <div class="content-panel mt-4">
+                <div class="content-panel-head"><h2>Recent Orders</h2><a href="/Vendora/templates/admin/orders.html" class="btn btn-sm btn-secondary">View All</a></div>
+                <div class="content-panel-body tbl-wrap">
+                    <table>
+                        <thead><tr><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col">Total</th></tr></thead>
+                        <tbody id="recentOrdersBody"><tr><td colspan="4">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

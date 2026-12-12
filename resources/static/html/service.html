@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Our Service</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="home-bg guest-shell">
+<div class="page-wrapper">
+
+    <header class="header-grid" id="guestHeader"></header>
+    <main class="container">
+        <header class="cookie-header">
+            <h1>Our Services</h1>
+            <p>Discover everything you can do on Vendora</p>
+        </header>
+
+        <section class="service-section">
+            <h2>General Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Custom Routine</h3>
+                    <p>Get a personalized beauty routine.</p>
+                    <div class="service-card__media">
+                        <img src="/Vendora/images/Skincare.jpg" alt="Skincare routine">
+                    </div>
+                    <a href="/Vendora/html/routine.html" class="btn btn-primary btn-compact">Start Routine</a>
+                </div>
+                <div class="service-card">
+                    <h3>About Vendora</h3>
+                    <p>Learn more about our mission and promises.</p>
+                    <div class="service-card__media">
+                        <img src="/Vendora/images/About.jpg" alt="About Vendora">
+                    </div>
+                    <a href="/Vendora/html/about.html" class="btn btn-primary btn-compact">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <h3>FAQ</h3>
+                    <p>Get answers to commonly asked questions.</p>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-circle-question"></i></div>
+                    <a href="/Vendora/html/faq.html" class="btn btn-primary btn-compact">Read FAQ</a>
+                </div>
+            </div>
+        </section><br>
+
+        <section class="service-section hidden" id="accountServices">
+            <h2>Account Management</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>View Profile</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-user"></i></div>
+                    <a href="/Vendora/templates/auth/profile.html" class="btn btn-primary btn-compact">View Profile</a>
+                </div>
+                <div class="service-card">
+                    <h3>Edit Profile</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-pen"></i></div>
+                    <a href="/Vendora/templates/auth/profile.html" class="btn btn-primary btn-compact">Edit Profile</a>
+                </div>
+                <div class="service-card">
+                    <h3>Change Password</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-key"></i></div>
+                    <a href="/Vendora/templates/auth/update_password.html" class="btn btn-primary btn-compact">Change Password</a>
+                </div>
+            </div>
+        </section><br>
+
+        <section class="service-section">
+            <h2>Payment Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Card Payments</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-credit-card"></i></div>
+                    <p>Pay by card when you place the order. Card details are not stored on your account.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Cash on Delivery</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-money-bill-wave"></i></div>
+                    <p>Pay the courier in cash when the order arrives.</p>
+                </div>
+            </div>
+        </section><br>
+
+        <section class="service-section hidden" id="customerServices">
+            <h2>Customer Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>View Cart</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-bag-shopping"></i></div>
+                    <a href="/Vendora/templates/guest/cart.html" class="btn btn-primary btn-compact">Open Cart</a>
+                </div>
+                <div class="service-card">
+                    <h3>Order History</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-receipt"></i></div>
+                    <a href="/Vendora/templates/guest/orders.html" class="btn btn-primary btn-compact">View</a>
+                </div>
+                <div class="service-card">
+                    <h3>Track My Order</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-truck"></i></div>
+                    <a href="/Vendora/templates/guest/tracking.html" class="btn btn-primary btn-compact">Track</a>
+                </div>
+                <div class="service-card">
+                    <h3>Cancel Orders</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-ban"></i></div>
+                    <a href="/Vendora/templates/guest/orders.html" class="btn btn-primary btn-compact">Cancel</a>
+                </div>
+            </div>
+        </section><br>
+
+        <section class="service-section hidden" id="supplierServices">
+            <h2>Supplier Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>View Stock</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-boxes-stacked"></i></div>
+                    <a href="/Vendora/templates/supplier/my_products.html" class="btn btn-primary btn-compact">View</a>
+                </div>
+                <div class="service-card">
+                    <h3>Add Product</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-plus"></i></div>
+                    <a href="/Vendora/templates/supplier/my_products.html" class="btn btn-primary btn-compact">Add</a>
+                </div>
+                <div class="service-card">
+                    <h3>Update Product</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-rotate"></i></div>
+                    <a href="/Vendora/templates/supplier/restock.html" class="btn btn-primary btn-compact">Update</a>
+                </div>
+            </div>
+        </section><br>
+
+        <section class="service-section hidden" id="deliveryServices">
+            <h2>Agent Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>My Deliveries</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-motorcycle"></i></div>
+                    <a href="/Vendora/templates/agent/assignments.html" class="btn btn-primary btn-compact">View</a>
+                </div>
+                <div class="service-card">
+                    <h3>Task Manager</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-list-check"></i></div>
+                    <a href="/Vendora/templates/agent/assignments.html" class="btn btn-primary btn-compact">Manage</a>
+                </div>
+                <div class="service-card">
+                    <h3>Update Status</h3>
+                    <div class="service-card__media service-card__media--icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <a href="/Vendora/templates/agent/assignments.html" class="btn btn-primary btn-compact">Update</a>
+                </div>
+            </div>
+        </section><br>
+
+        <section class="service-section">
+            <h2>Contact &amp; Support</h2>
+            <div class="service-grid service-grid--full-width">
+                <div class="card support-box">
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:vendorabeautystore@gmail.com">vendorabeautystore@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+94701420487">+94&nbsp;70&nbsp;142&nbsp;0487</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> 96/A, Bandaragama Road, Waskaduwa, Sri Lanka</p>
+                </div>
+            </div>
+
+            <div class="card support-box">
+                <h3>Send a Message</h3>
+                <div class="note-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span><strong>Important:</strong> This service requires you to be logged in to access.</span>
+                </div>
+
+                <div class="text-box text-box--warning">
+                    <p><strong>Note:</strong> If your message is related to your package, please attach the following files manually when sending your email:</p>
+                    <p><i class="fas fa-receipt"></i> Image of the Receipt</p>
+                    <p><i class="fas fa-box-open"></i> Image of the Product</p>
+                </div>
+
+                <div class="text-box text-box--info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>When you click <strong>Send Now</strong>, your email app will open so you can send your message directly.</span>
+                </div>
+
+                <a class="btn btn-primary btn-pill send-mail-btn" href="mailto:vendorabeautystore@gmail.com?subject=Customer Support Message - Vendora">
+                    <i class="fas fa-paper-plane"></i> SEND NOW
+                </a>
+            </div>
+        </section><br>
+    </main>
+    <footer id="siteFooter" class="site-footer footer" ></footer>
+</div>
+
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/service.js"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

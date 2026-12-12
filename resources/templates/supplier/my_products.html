@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Supplier - My Products</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="app-body">
+<div class="app-shell" data-app="supplier" data-page="my_products">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+        <main class="page">
+            <div class="content-panel-head flex-header">
+                <h2>My Product Catalog</h2>
+            </div>
+            <form class="card mb-2" id="addProductForm">
+                <h3>Add Product</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="prodName">Name</label><input id="prodName" type="text" required></div>
+                    <div class="form-group"><label for="prodSku">SKU</label><input id="prodSku" type="text" required></div>
+                    <div class="form-group"><label for="prodPrice">Price (Rs.)</label><input id="prodPrice" type="number" min="0" required></div>
+                    <div class="form-group"><label for="prodStock">Stock</label><input id="prodStock" type="number" min="0" required></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Product</button>
+            </form>
+            <div class="content-panel tbl-wrap">
+                <div class="table-responsive"><table>
+                    <thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+                    <tbody id="supplierProductsBody"></tbody>
+                </table></div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

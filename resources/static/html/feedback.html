@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Review &amp; Feedback</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="home-bg guest-shell">
+<div class="page-wrapper">
+    <header class="header-grid" id="guestHeader"></header>
+    <section class="feedback-wrapper">
+        <header class="feedback-header">
+            <h2>Feedback Collection</h2>
+            <div class="feedback-filters">
+                <button type="button" data-filter="all" class="active">All</button>
+                <button type="button" data-filter="guest">Guest</button>
+                <button type="button" data-filter="customer">Customer</button>
+                <button type="button" data-filter="supplier">Supplier</button>
+                <button type="button" data-filter="delivery">Delivery</button>
+                <button type="button" data-filter="routine">Routine</button>
+            </div>
+        </header>
+    </section>
+
+    <section class="feedback-wrapper">
+        <div id="feedbackGrid"></div>
+    </section>
+</div>
+
+<button type="button" id="openPanelBtn" class="floating-btn" title="Share Feedback" aria-label="Share Feedback">
+    <i class="fas fa-plus"></i>
+</button>
+
+<div id="feedbackPanel" class="feedback-panel">
+    <form id="feedbackForm" class="form-card">
+        <h3>Share Your Feedback</h3>
+        <p id="loggedUser">User: Guest</p>
+
+        <div class="form-group">
+            <label for="rating">Rating</label>
+            <select id="rating" required>
+                <option value="">Select</option>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★☆ - Good</option>
+                <option value="3">★★★☆☆ - Neutral</option>
+                <option value="2">★★☆☆☆ - Poor</option>
+                <option value="1">★☆☆☆☆ - Very Bad</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your feedback..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send</button>
+            <button type="button" id="cancelBtn" class="btn btn-cancel">Cancel</button>
+        </div>
+    </form>
+</div>
+
+<footer id="siteFooter" class="site-footer footer" ></footer>
+
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+<script src="/Vendora/js/feedback.js?v=2"></script>
+</body>
+</html>

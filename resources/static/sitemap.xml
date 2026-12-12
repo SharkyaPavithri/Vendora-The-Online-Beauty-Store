@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>http://localhost:8080/Vendora/</loc></url>
+    <url><loc>http://localhost:8080/Vendora/shop</loc></url>
+    <url><loc>http://localhost:8080/Vendora/html/about.html</loc></url>
+    <url><loc>http://localhost:8080/Vendora/html/faq.html</loc></url>
+    <url><loc>http://localhost:8080/Vendora/html/service.html</loc></url>
+    <url><loc>http://localhost:8080/Vendora/html/privacy.html</loc></url>
+    <url><loc>http://localhost:8080/Vendora/html/terms.html</loc></url>
+    <url><loc>http://localhost:8080/Vendora/html/cookies.html</loc></url>
+</urlset>

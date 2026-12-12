@@ -1,0 +1,38 @@
+/* Vendora — single stylesheet entry (design system) */
+@import url('vendora/tokens.css?v=12');
+@import url('vendora/base.css?v=10');
+@import url('vendora/components.css?v=14');
+@import url('vendora/layout.css?v=11');
+@import url('vendora/navbar.css?v=15');
+@import url('vendora/sections.css?v=14');
+@import url('vendora/pages.css?v=8');
+
+body.form-bg,
+body.home-bg,
+body.guest-shell,
+body.app-body {
+  background-color: var(--color-bg) !important;
+  background-image: none !important;
+}
+
+body.form-bg .page-wrapper {
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.form-container .card > label {
+  margin-top: 0.7rem;
+}
+
+.content-panel-head h2,
+.panel-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.app-main .page > .section-title-sm { margin-bottom: 0.2rem; }
+.app-main .page > .text-muted { margin-top: 0; margin-bottom: 1.15rem; font-size: 0.9375rem; }
+
+.account-nav {
+  box-shadow: var(--shadow-xs);
+}

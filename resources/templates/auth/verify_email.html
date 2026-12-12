@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Verify Email</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .otp-fieldset { border: none; padding: 0; margin: 1rem 0 0; }
+        .otp-container { display: flex; gap: 0.6rem; justify-content: center; }
+        .otp-box {
+            width: 3rem;
+            height: 3.5rem;
+            font-size: 1.35rem;
+            text-align: center;
+            border: 1px solid var(--color-line, #ddd);
+            border-radius: 0.6rem;
+            background: #fff;
+        }
+        .otp-box:focus { border-color: #bc8a5f; outline: none; }
+        .mail-card { margin-bottom: 1rem; text-align: left; }
+        .mail-code {
+            margin: 0.75rem 0;
+            font-size: 2rem;
+            letter-spacing: 0.28em;
+            text-align: center;
+        }
+        .verify-note { color: var(--color-muted, #6d6256); font-size: 0.875rem; }
+    </style>
+</head>
+
+<body class="form-bg">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title">Verify your email</h1>
+        <p class="text-center-desc" id="lead">Enter the 6-digit code emailed from vendorabeautystore@gmail.com. It expires in 10 minutes.</p>
+        <p class="text-center"><a id="inboxLink" href="/Vendora/templates/auth/inbox.html">Open your Vendora inbox</a></p>
+
+        <form class="card hidden" id="emailLookup">
+            <label for="lookupEmail">Email address</label>
+            <input id="lookupEmail" type="email" required autocomplete="email" placeholder="example@email.com">
+            <button type="submit" class="btn btn-primary">Continue</button>
+        </form>
+
+        <article class="card mail-card hidden" id="localMail">
+            <p class="verify-note">This message is shown here until Gmail accepts mail from vendorabeautystore@gmail.com. After that, the same message arrives in the inbox automatically.</p>
+            <p><strong>From:</strong> Vendora Beauty Store &lt;vendorabeautystore@gmail.com&gt;</p>
+            <p><strong>To:</strong> <span id="mailTo"></span></p>
+            <p><strong>Subject:</strong> Verify your Vendora account</p>
+            <p id="mailGreeting"></p>
+            <p class="mail-code" id="mailCode"></p>
+            <p class="verify-note">Enter the code below, or use the button in the email when it arrives in your inbox.</p>
+        </article>
+
+        <form class="card hidden" id="verifyEmailForm">
+            <p id="sentTo">We sent a code to <strong id="maskedEmail"></strong>.</p>
+            <p class="verify-note" id="expiryLine"></p>
+
+            <fieldset class="otp-fieldset">
+                <legend>Verification code</legend>
+                <div class="otp-container">
+                    <input type="text" maxlength="1" class="otp-box" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1">
+                    <input type="text" maxlength="1" class="otp-box" inputmode="numeric" aria-label="Digit 2">
+                    <input type="text" maxlength="1" class="otp-box" inputmode="numeric" aria-label="Digit 3">
+                    <input type="text" maxlength="1" class="otp-box" inputmode="numeric" aria-label="Digit 4">
+                    <input type="text" maxlength="1" class="otp-box" inputmode="numeric" aria-label="Digit 5">
+                    <input type="text" maxlength="1" class="otp-box" inputmode="numeric" aria-label="Digit 6">
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary" id="verifyBtn">Verify and continue</button>
+
+            <div class="text-center-mt">
+                <p>Didn't receive it?
+                    <button type="button" class="btn-link" id="resendBtn">Resend code</button>
+                </p>
+                <p><a href="/Vendora/templates/auth/login.html">Back to sign in</a></p>
+            </div>
+        </form>
+
+        <p id="verifyStatusMsg" class="form-status"></p>
+    </section>
+</div>
+
+<script>
+    const params = new URLSearchParams(location.search);
+    let email = params.get("email") || sessionStorage.getItem("vendoraVerifyEmail") || "";
+    const inputs = [...document.querySelectorAll(".otp-box")];
+    const form = document.getElementById("verifyEmailForm");
+    const lookup = document.getElementById("emailLookup");
+    const statusEl = document.getElementById("verifyStatusMsg");
+    const localMail = document.getElementById("localMail");
+    const resendBtn = document.getElementById("resendBtn");
+    const verifyBtn = document.getElementById("verifyBtn");
+    let expiresIn = 0;
+    let resendIn = 0;
+    let ticking = null;
+    let submitting = false;
+
+    function setStatus(message, color) {
+        statusEl.textContent = message || "";
+        statusEl.style.color = color || "";
+        statusEl.style.display = message ? "block" : "none";
+    }
+
+    function codeValue() {
+        return inputs.map(input => input.value).join("");
+    }
+
+    function fillCode(value) {
+        const digits = String(value || "").replace(/\D/g, "").slice(0, 6).split("");
+        inputs.forEach((input, index) => { input.value = digits[index] || ""; });
+    }
+
+    function clock(seconds) {
+        const safe = Math.max(0, seconds);
+        const minutes = Math.floor(safe / 60);
+        const rest = String(safe % 60).padStart(2, "0");
+        return minutes + ":" + rest;
+    }
+
+    function paintTimers() {
+        const expiryLine = document.getElementById("expiryLine");
+        if (expiresIn > 0) {
+            expiryLine.textContent = "This code expires in " + clock(expiresIn) + ".";
+        } else {
+            expiryLine.textContent = "This code has expired. Request a new one.";
+        }
+        resendBtn.disabled = resendIn > 0;
+        resendBtn.textContent = resendIn > 0 ? "Resend in " + resendIn + "s" : "Resend code";
+    }
+
+    function startTimers() {
+        if (ticking) clearInterval(ticking);
+        paintTimers();
+        ticking = setInterval(() => {
+            if (expiresIn > 0) expiresIn -= 1;
+            if (resendIn > 0) resendIn -= 1;
+            paintTimers();
+        }, 1000);
+    }
+
+    function showMessage(data) {
+        const hasCode = Boolean(data.code);
+        localMail.classList.toggle("hidden", !hasCode);
+        if (hasCode) {
+            document.getElementById("mailTo").textContent = data.email;
+            document.getElementById("mailGreeting").textContent = "Use this code to activate your Vendora account.";
+            document.getElementById("mailCode").textContent = data.code.slice(0, 3) + " " + data.code.slice(3);
+            document.getElementById("sentTo").textContent = "Enter the code shown above, or from your inbox.";
+        } else {
+            document.getElementById("sentTo").innerHTML = "We sent a code to <strong></strong>.";
+            document.getElementById("sentTo").querySelector("strong").textContent = data.maskedEmail;
+        }
+        document.getElementById("maskedEmail") && (document.getElementById("maskedEmail").textContent = data.maskedEmail);
+    }
+
+    async function loadStatus() {
+        if (!email) {
+            lookup.classList.remove("hidden");
+            form.classList.add("hidden");
+            return;
+        }
+        sessionStorage.setItem("vendoraVerifyEmail", email);
+        const inbox = document.getElementById("inboxLink");
+        if (inbox) inbox.href = "/Vendora/templates/auth/inbox.html?email=" + encodeURIComponent(email);
+        lookup.classList.add("hidden");
+        const res = await fetch("/Vendora/api/auth/verification?email=" + encodeURIComponent(email));
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+            setStatus(data.error || "We could not load this verification.", "#9b2c2c");
+            lookup.classList.remove("hidden");
+            return;
+        }
+        if (data.verified) {
+            form.classList.add("hidden");
+            localMail.classList.add("hidden");
+            setStatus("This email is already verified. You can sign in.", "#2f6b3a");
+            return;
+        }
+        form.classList.remove("hidden");
+        expiresIn = Number(data.expiresInSeconds || 0);
+        resendIn = Number(data.resendInSeconds || 0);
+        showMessage(data);
+        startTimers();
+        inputs[0].focus();
+    }
+
+    inputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+            input.value = input.value.replace(/\D/g, "").slice(-1);
+            if (input.value && index < inputs.length - 1) inputs[index + 1].focus();
+            if (codeValue().length === 6) form.requestSubmit();
+        });
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "Backspace" && !input.value && index > 0) inputs[index - 1].focus();
+        });
+        input.addEventListener("paste", (event) => {
+            event.preventDefault();
+            fillCode((event.clipboardData || window.clipboardData).getData("text"));
+            if (codeValue().length === 6) form.requestSubmit();
+        });
+    });
+
+    lookup.addEventListener("submit", (event) => {
+        event.preventDefault();
+        email = document.getElementById("lookupEmail").value.trim();
+        loadStatus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (submitting) return;
+        const code = codeValue();
+        if (code.length !== 6) {
+            setStatus("Enter the full 6-digit code.", "#9b2c2c");
+            return;
+        }
+        submitting = true;
+        verifyBtn.disabled = true;
+        setStatus("Checking the code…", "#2b241c");
+        try {
+            const res = await fetch("/Vendora/api/auth/verify-email", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ email, code })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Verification failed.");
+            sessionStorage.removeItem("vendoraVerifyEmail");
+            setStatus("Email verified. Taking you to sign in…", "#2f6b3a");
+            setTimeout(() => {
+                window.location.href = "/Vendora/templates/auth/login.html?verified=1";
+            }, 700);
+        } catch (err) {
+            setStatus(err.message, "#9b2c2c");
+            verifyBtn.disabled = false;
+            submitting = false;
+        }
+    });
+
+    resendBtn.addEventListener("click", async () => {
+        if (resendIn > 0) return;
+        resendBtn.disabled = true;
+        setStatus("Sending a new code…", "#2b241c");
+        try {
+            const res = await fetch("/Vendora/api/auth/resend-verification", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Could not resend the code.");
+            fillCode("");
+            expiresIn = Number(data.expiresInSeconds || 600);
+            resendIn = Number(data.resendInSeconds || 60);
+            showMessage(data);
+            startTimers();
+            setStatus("A new code is ready.", "#2f6b3a");
+            inputs[0].focus();
+        } catch (err) {
+            setStatus(err.message, "#9b2c2c");
+            resendBtn.disabled = false;
+        }
+    });
+
+    if (params.get("error") === "expired") {
+        setStatus("That verification link has expired. Request a new code.", "#9b2c2c");
+    }
+    loadStatus();
+</script>
+</body>
+</html>

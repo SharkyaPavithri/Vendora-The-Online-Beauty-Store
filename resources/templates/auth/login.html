@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | User Login</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="form-bg">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title">User Login</h1>
+        <p class="text-center-desc">Welcome back to Vendora Beauty Store</p>
+
+        <form class="card" id="loginForm">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email"
+                   placeholder="example@email.com"
+                   required
+                   autocomplete="email"
+                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                   title="Please enter a valid email address">
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password"
+                   placeholder="Enter your password"
+                   required
+                   autocomplete="current-password"
+                   minlength="6">
+
+            <p class="font-small-mb"><a href="/Vendora/templates/auth/forget_password.html">Forgot Password?</a></p>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <p id="errorMessage" class="error-message"></p>
+        <p id="verifiedMessage" class="form-status hidden" style="color:#2f6b3a">Email verified. Sign in to continue.</p>
+
+        <div class="text-center-large">
+            <p>New customer? <a href="/Vendora/templates/auth/register.html">Create an account</a></p>
+            <p class="font-small-mb"><a href="/Vendora/templates/partnership/apply.html?type=supplier">Apply as Supplier</a> | <a href="/Vendora/templates/partnership/apply.html?type=delivery">Apply as Delivery</a></p>
+            <p>New partner? <a href="/Vendora/templates/partnership/apply.html">Apply here</a> (registration link sent after admin approval).</p>
+        </div>
+    </section>
+
+    <script src="/Vendora/js/vendora-api.js"></script>
+    <script src="/Vendora/js/vendora-store.js"></script>
+    <script src="/Vendora/js/vendora-ui.js?v=6"></script>
+    <script>
+        const loginQuery = new URLSearchParams(location.search);
+        if (loginQuery.get("verified") === "1" || loginQuery.get("reset") === "1") {
+            const note = document.getElementById("verifiedMessage");
+            note.textContent = loginQuery.get("reset") === "1"
+                ? "Password updated. Sign in with the new password."
+                : "Email verified. Sign in to continue.";
+            note.classList.remove("hidden");
+        }
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const statusEl = document.getElementById("errorMessage");
+            try {
+                await VendoraStore.init();
+                const user = await VendoraStore.login(email, password);
+                const next = new URLSearchParams(location.search).get("next");
+                const routes = {
+                    admin: "/Vendora/admin",
+                    supplier: "/Vendora/templates/supplier/dashboard.html",
+                    delivery: "/Vendora/templates/agent/dashboard.html"
+                };
+                const safeNext = next && next.startsWith("/Vendora/") ? next : "";
+                window.location.href = safeNext || routes[user.role] || "/Vendora/";
+            } catch (err) {
+                if ((err.message || "").includes("Confirm your email")) {
+                    sessionStorage.setItem("vendoraVerifyEmail", email);
+                    window.location.href = "/Vendora/templates/auth/verify_email.html";
+                    return;
+                }
+                statusEl.textContent = err.message || "Login failed.";
+                statusEl.style.display = "block";
+            }
+        });
+    </script>
+    <script src="/Vendora/js/main.js"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Shop</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="home-bg guest-shell" data-page="shopping">
+
+<header class="header-grid" id="guestHeader"></header>
+<main class="container guest-content" id="main-content">
+    <div class="shop-toolbar">
+        <h1 class="section-title-sm m-0">Shop Beauty Products</h1>
+        <form class="filter-bar" role="search" aria-label="Filter products">
+            <label for="shopSearch" class="sr-only">Search products</label>
+            <input type="search" id="shopSearch" name="q" class="search-input" placeholder="Search products…" autocomplete="off">
+            <label for="shopCategory" class="sr-only">Category</label>
+            <select id="shopCategory" name="category" aria-label="Product category">
+                <option>All Categories</option>
+            </select>
+            <button type="submit" class="sr-only">Apply filters</button>
+        </form>
+    </div>
+    <div class="product-grid" id="shopProductGrid"></div>
+</main>
+<footer id="siteFooter" class="site-footer footer" ></footer>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

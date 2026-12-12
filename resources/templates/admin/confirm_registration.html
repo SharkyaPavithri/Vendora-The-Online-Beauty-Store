@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Finalize Account</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="form-bg" data-page="confirm_registration">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title">Finalize Your Account</h1>
+        <p class="text-center-desc">Your partnership application has been approved. Set your password to activate your account.</p>
+
+        <form class="card" id="completeForm">
+            <h3>Set Your Password</h3>
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email" readonly class="input-readonly">
+            <label for="password">New Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter password" required minlength="8" autocomplete="new-password">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" name="confirm_password" placeholder="Confirm password" required minlength="8" autocomplete="new-password">
+            <button type="submit" class="btn btn-primary">Activate Account</button>
+        </form>
+        <p id="statusMsg" class="form-status"></p>
+    </section>
+</div>
+<footer id="siteFooter" class="site-footer footer" ></footer>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

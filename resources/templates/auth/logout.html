@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Logging Out...</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <style>
+        .logout-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #d4a373;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="form-bg">
+<div class="logout-container">
+    <div class="card card-sm text-center">
+        <div class="loader"></div>
+        <h1>Logging Out</h1>
+        <p class="text-muted">Clearing your session…</p>
+    </div>
+</div>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script>
+    if (typeof VendoraStore !== 'undefined') VendoraStore.logout();
+    else localStorage.removeItem('loggedInUser');
+    localStorage.removeItem('vendoraToken');
+    localStorage.removeItem('vendoraUser');
+    sessionStorage.clear();
+    setTimeout(() => { window.location.href = '/Vendora/login'; }, 800);
+</script>
+</body>
+</html>

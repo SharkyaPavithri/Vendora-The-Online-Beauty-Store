@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /Vendora/api/
+Disallow: /Vendora/templates/admin/
+Disallow: /Vendora/templates/auth/
+Allow: /Vendora/

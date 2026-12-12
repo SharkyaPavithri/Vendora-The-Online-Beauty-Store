@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Customer Sign Up</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="form-bg">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title">Customer Sign Up</h1>
+        <p class="text-center-desc">Join us to experience the best beauty products.</p>
+
+        <form id="signupForm" class="card" autocomplete="off" enctype="multipart/form-data">
+            <h3>Personal Information</h3>
+
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" name="full_name" placeholder="Avishka Fernando" required
+                   pattern="[a-zA-Z\s]+" title="Name should contain only letters and spaces">
+
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email" placeholder="example@email.com" required
+                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Please enter a valid email address">
+
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" name="phone" placeholder="0712345678" required
+                   pattern="^(\+94|0)(7[0-9]{8}|1[0-9]{8}|2[0-9]{8}|3[0-9]{8}|4[0-9]{8}|5[0-9]{8}|6[0-9]{8}|8[0-9]{8}|9[0-9]{8})$"
+                   title="Please enter a valid Sri Lankan phone number">
+
+            <label for="nic">NIC Number</label>
+            <input id="nic" type="text" name="nic" placeholder="19XXXXXXXXXX or XXXXXXXXXV" required
+                   pattern="^([0-9]{9}[VvXx]|[0-9]{12})$"
+                   title="Please enter a valid NIC number (9 digits with V/X or 12 digits)">
+
+            <hr class="divider-light">
+            <h3>Address Information</h3>
+
+            <label for="addressLine1">Address Line 1</label>
+            <input id="addressLine1" type="text" name="address_line_1" placeholder="No 123" required>
+
+            <label for="addressLine2">Address Line 2 (Optional)</label>
+            <input id="addressLine2" type="text" name="address_line_2" placeholder="Street Name">
+
+            <label for="city">City</label>
+            <input id="city" type="text" name="city" placeholder="Colombo" required>
+
+            <label for="province">Province</label>
+            <select id="province" name="province" required>
+                <option value="">Select Province</option>
+                <option value="central">Central Province</option>
+                <option value="eastern">Eastern Province</option>
+                <option value="northCentral">North Central Province</option>
+                <option value="northern">Northern Province</option>
+                <option value="northWestern">North Western Province</option>
+                <option value="sabaragamuwa">Sabaragamuwa Province</option>
+                <option value="southern">Southern Province</option>
+                <option value="uva">Uva Province</option>
+                <option value="western">Western Province</option>
+            </select>
+
+            <label for="district">District</label>
+            <select id="district" name="district" required>
+                <option value="">Select District</option>
+            </select>
+
+            <label for="postalCode">Postal Code (Optional)</label>
+            <input id="postalCode" type="text" name="postal_code" placeholder="12345">
+
+            <label for="profilePicture">Profile Picture</label>
+            <input id="profilePicture" type="file" name="profile_picture_url" accept="image/*">
+
+            <hr class="divider-light">
+            <h3>For Security</h3>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter password" required minlength="8" autocomplete="new-password">
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" name="confirm_password" placeholder="Confirm password" required minlength="8" autocomplete="new-password">
+
+            <button type="submit" class="btn btn-primary">Register Account</button>
+
+            <div class="text-center-mt">
+                <p>Already have an account? <a href="/Vendora/templates/auth/login.html">Login here</a></p>
+            </div>
+        </form>
+
+        <p id="errorMessage" class="error-message"></p>
+    </section>
+
+    <footer id="siteFooter" class="site-footer footer" ></footer>
+    <script>
+        const form = document.getElementById("signupForm");
+        const statusEl = document.getElementById("errorMessage");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            statusEl.style.display = "none";
+
+            // Basic validation check
+            if (!data.full_name || !data.email || !data.phone || !data.nic || !data.address_line_1 || !data.city || !data.district || !data.province || !data.password) {
+                showError("Please fill in all required fields.");
+                return;
+            }
+            if (data.password !== data.confirm_password) {
+                showError("Passwords do not match.");
+                return;
+            }
+            const address = [data.address_line_1, data.address_line_2, data.city, data.district, data.province, data.postal_code]
+                .map(part => (part || "").trim())
+                .filter(Boolean)
+                .join(", ");
+
+            try {
+                const res = await fetch("/Vendora/api/auth/register/customer", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", Accept: "application/json" },
+                    body: JSON.stringify({
+                        full_name: data.full_name,
+                        email: data.email,
+                        phone: data.phone,
+                        password: data.password,
+                        address
+                    })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error || "Registration failed");
+                }
+                sessionStorage.setItem("vendoraVerifyEmail", data.email);
+                window.location.href = "/Vendora/templates/auth/verify_email.html";
+
+            } catch (err) {
+                showError(err.message || "Network error. Start the server with mvn spring-boot:run and try again.");
+            }
+        });
+
+        function showError(message) {
+            statusEl.textContent = message;
+            statusEl.style.display = "block";
+        }
+    </script>
+    <script src="/Vendora/js/form2.js"></script>
+    <script src="/Vendora/js/main.js"></script>
+</div>
+</body>
+</html>
+

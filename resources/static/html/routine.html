@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Custom Routine</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .form-container.routine-form { width: min(720px, calc(100% - 2rem)); }
+        .form-container.routine-form .btn-primary { width: auto; }
+        .form-container.routine-form .form-actions .btn-primary { min-width: 10rem; }
+        .routine-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .routine-choice { display: flex; flex-direction: column; gap: 0.75rem; text-align: left; }
+        .routine-choice img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 0.75rem; }
+        .concern-list { display: grid; gap: 0.55rem; margin: 0.75rem 0 1rem; }
+        .concern-list label { display: flex; gap: 0.6rem; align-items: flex-start; }
+        .routine-block { margin-top: 1.25rem; }
+        .routine-step { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0.85rem; align-items: center; padding: 0.75rem 0; border-top: 1px solid rgba(43, 36, 28, 0.12); }
+        .routine-step .btn { width: auto !important; min-width: 5.5rem; }
+        .routine-step img { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 0.6rem; }
+        .routine-step h3 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+        .routine-step p { margin: 0; }
+        .routine-note { color: #6d6256; font-size: 0.875rem; }
+        @media (max-width: 800px) {
+            .routine-choices, .routine-step { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="home-bg guest-shell">
+<div class="page-wrapper">
+    <header class="header-grid" id="guestHeader"></header>
+    <main class="container">
+        <section class="form-container routine-form">
+            <h1 class="section-title">Find your routine</h1>
+            <p class="text-center-desc">Answer a few questions and Vendora will build a morning and evening routine from products that are in stock.</p>
+
+            <div id="categoryPicker" class="card hidden">
+                <h2>Choose a category</h2>
+                <div class="routine-choices">
+                    <a class="card routine-choice" href="/Vendora/html/routine.html?category=skincare">
+                        <img src="/Vendora/images/Skincare.jpg" alt="">
+                        <strong>Skincare</strong>
+                        <span>Cleanser, serum, moisture, and sun protection.</span>
+                    </a>
+                    <a class="card routine-choice" href="/Vendora/html/routine.html?category=haircare">
+                        <img src="/Vendora/images/Haircare.jpg" alt="">
+                        <strong>Haircare</strong>
+                        <span>Wash, condition, and a weekly treatment.</span>
+                    </a>
+                    <a class="card routine-choice" href="/Vendora/html/routine.html?category=bodycare">
+                        <img src="/Vendora/images/Bodycare.jpg" alt="">
+                        <strong>Bodycare</strong>
+                        <span>Cleanse, smooth, and moisturize.</span>
+                    </a>
+                </div>
+            </div>
+
+            <form class="card hidden" id="concernForm">
+                <h2 id="categoryTitle">Your focus</h2>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+
+                <label for="ageBand">Age range</label>
+                <select id="ageBand" name="ageBand" required>
+                    <option value="">Select a range</option>
+                    <option value="16–24">16–24</option>
+                    <option value="25–34">25–34</option>
+                    <option value="35–44">35–44</option>
+                    <option value="45+">45+</option>
+                </select>
+
+                <fieldset>
+                    <legend>What should this routine help with?</legend>
+                    <div id="concernsContainer" class="concern-list"></div>
+                </fieldset>
+
+                <p id="formStatus" class="form-status"></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Build my routine</button>
+                    <a class="btn btn-cancel" href="/Vendora/html/routine.html">Choose another category</a>
+                </div>
+            </form>
+
+            <div id="result" class="card hidden"></div>
+
+            <form class="card hidden" id="feedbackSection">
+                <h2>How was this routine?</h2>
+                <label for="feedbackRating">Rating</label>
+                <select id="feedbackRating" required>
+                    <option value="">Select a rating</option>
+                    <option value="5">Very satisfied</option>
+                    <option value="4">Satisfied</option>
+                    <option value="3">Neutral</option>
+                    <option value="2">Dissatisfied</option>
+                    <option value="1">Very dissatisfied</option>
+                </select>
+                <label for="feedbackMessage">Comment</label>
+                <textarea id="feedbackMessage" rows="3" placeholder="What should we adjust?"></textarea>
+                <p id="feedbackStatus" class="form-status"></p>
+                <button type="submit" class="btn btn-primary">Send feedback</button>
+            </form>
+        </section>
+    </main>
+    <footer id="siteFooter" class="site-footer footer"></footer>
+</div>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+<script src="/Vendora/js/routine.js?v=5"></script>
+</body>
+</html>

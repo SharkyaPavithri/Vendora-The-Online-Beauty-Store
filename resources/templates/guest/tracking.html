@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Track Order</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="guest-shell" data-page="tracking">
+<header class="header-grid" id="guestHeader"></header>
+<div class="container guest-content">
+    <h1 class="section-title-sm">Track Your Order</h1>
+    <form class="card filter-bar tracking-form" id="trackingForm">
+        <label for="trackRef">Order Reference</label>
+        <div class="tracking-form__row">
+            <input id="trackRef" type="text" placeholder="e.g. VND-20260627-AB12" required class="search-input tracking-form__input">
+            <button type="submit" class="btn btn-primary">Track</button>
+        </div>
+    </form>
+    <div id="trackingResult"></div>
+</div>
+<footer id="siteFooter" class="site-footer footer" ></footer>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

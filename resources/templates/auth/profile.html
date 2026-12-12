@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | User Profile</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        input[readonly], textarea[readonly] { background: #f9f9f9; cursor: default; }
+        .profile-img-circle { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: #eee; }
+    </style>
+</head>
+<body class="form-bg" data-page="profile">
+<div class="page-wrapper">
+    <section class="form-container">
+        <h1 class="section-title">User Profile</h1>
+        <p class="text-center-desc"><a href="/Vendora/">← Back to store</a></p>
+
+        <form class="card" id="profileForm">
+            <div class="text-center mb-2-sm">
+                <img id="profilePreview" src="/Vendora/images/Vendora-Logo.png" alt="Profile" class="profile-img-circle">
+            </div>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" readonly required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" readonly required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" readonly>
+
+            <label for="address">Address</label>
+            <textarea id="address" name="address" readonly rows="3"></textarea>
+
+            <div class="form-helper-text">
+                <p><strong>Role:</strong> <span id="displayRole">—</span></p>
+            </div>
+
+            <div id="viewModeActions" class="form-actions form-actions-mt">
+                <button type="button" class="btn btn-primary" id="editBtn"><i class="fas fa-edit"></i> Edit Profile</button>
+                <button type="button" class="btn btn-secondary" onclick="location.href='/Vendora/templates/auth/update_password.html'">Update Password</button>
+                <button type="button" class="btn btn-cancel" id="logoutBtn">Logout</button>
+            </div>
+
+            <div id="editModeActions" class="form-actions form-actions-mt hidden">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-cancel" id="cancelEditBtn">Cancel</button>
+            </div>
+
+            <p id="profileStatusMsg" class="form-status"></p>
+        </form>
+    </section>
+</div>
+<footer id="siteFooter" class="site-footer footer" ></footer>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

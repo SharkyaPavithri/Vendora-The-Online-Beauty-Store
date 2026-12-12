@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Admin - Agents</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="app-body">
+<div class="app-shell" data-app="admin" data-page="agents">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+        <main class="page">
+            <div class="stat-grid">
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-motorcycle"></i></div><div><span class="stat-label">Total Agents</span><strong class="stat-value" data-stat="agents">—</strong></div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-circle-check"></i></div><div><span class="stat-label">Available</span><strong class="stat-value" data-stat="agentsAvailable">—</strong></div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-truck-fast"></i></div><div><span class="stat-label">On Delivery</span><strong class="stat-value" data-stat="agentsBusy">—</strong></div></div>
+            </div>
+            <div class="content-panel">
+                <div class="content-panel-head">
+                    <h2>Delivery Agents</h2>
+                    <div class="filter-tabs" id="agentFilters">
+                        <button type="button" class="tab active" data-filter="all">All</button>
+                        <button type="button" class="tab" data-filter="available">Available</button>
+                        <button type="button" class="tab" data-filter="busy">On Delivery</button>
+                    </div>
+                </div>
+                <div class="content-panel-body tbl-wrap">
+                    <div class="table-responsive"><table>
+                        <thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Vehicle</th><th>Status</th></tr></thead>
+                        <tbody id="agentsBody"></tbody>
+                    </table></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

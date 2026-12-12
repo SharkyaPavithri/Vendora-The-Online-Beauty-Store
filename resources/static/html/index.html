@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Online Beauty Store</title>
+    <meta name="description" content="Vendora is a local beauty store for skincare, haircare, and body care, with delivery across Sri Lanka.">
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="home-bg">
+<div class="page-wrapper">
+    <header class="site-header" id="siteHeader"></header>
+
+    <main id="main-content">
+    <section class="hero" aria-label="Promotional video">
+        <video id="heroVideo" muted loop playsinline><source src="/Vendora/images/main-banner.mp4" type="video/mp4"></video>
+    </section>
+
+    <section class="container container-padding-custom animate-fade-up">
+        <div class="home-section">
+            <div class="icon-box-grid">
+                <div class="icon-box">
+                    <i class="fas fa-truck-fast" aria-hidden="true"></i>
+                    <h3>Island-wide delivery</h3>
+                    <p>Flat LKR 350 to every district in Sri Lanka.</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fas fa-shield-heart" aria-hidden="true"></i>
+                    <h3>Authentic beauty</h3>
+                    <p>Checked suppliers and genuine products only.</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <h3>Personal routines</h3>
+                    <p>Skincare, body, and hair plans in a few clicks.</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+                    <h3>Cash on delivery</h3>
+                    <p>Pay when your order arrives at the door.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-section">
+            <p class="section-kicker">Collections</p>
+            <h2 class="section-title-sm">Shop by category</h2>
+            <div class="category-box-grid">
+                <a class="image-box" href="/Vendora/shop?q=cosmetics">
+                    <img src="/Vendora/images/Cosmetics.jpg" alt="Cosmetics">
+                    <span>Cosmetics</span>
+                </a>
+                <a class="image-box" href="/Vendora/shop?q=skincare">
+                    <img src="/Vendora/images/Skincare.jpg" alt="">
+                    <span>Skincare</span>
+                </a>
+                <a class="image-box" href="/Vendora/shop?q=bodycare">
+                    <img src="/Vendora/images/Bodycare.jpg" alt="">
+                    <span>Bodycare</span>
+                </a>
+                <a class="image-box" href="/Vendora/shop?q=haircare">
+                    <img src="/Vendora/images/Haircare.jpg" alt="">
+                    <span>Haircare</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="home-section">
+        <div class="flex-header">
+            <div>
+                <p class="section-kicker">This week</p>
+                <h2 class="section-title-sm m-0">Featured Products</h2>
+            </div>
+            <a href="/Vendora/shop" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+        <div class="product-grid" id="indexProductGrid"></div>
+        </div>
+
+        <div class="home-section">
+            <p class="section-kicker">Personalised</p>
+            <h2 class="section-title-sm">Don't know where to start?</h2>
+            <div class="icon-box-grid icon-box-grid--3">
+                <div class="icon-box">
+                    <i class="fas fa-droplet" aria-hidden="true"></i>
+                    <h3>Skincare routine</h3>
+                    <p>A short quiz for your skin type and goals.</p>
+                    <a href="/Vendora/html/routine.html?category=skincare" class="btn btn-primary btn-compact">Get started</a>
+                </div>
+                <div class="icon-box">
+                    <i class="fas fa-spa" aria-hidden="true"></i>
+                    <h3>Bodycare routine</h3>
+                    <p>Build a simple body ritual that actually lasts.</p>
+                    <a href="/Vendora/html/routine.html?category=bodycare" class="btn btn-primary btn-compact">Get started</a>
+                </div>
+                <div class="icon-box">
+                    <i class="fas fa-wind" aria-hidden="true"></i>
+                    <h3>Haircare routine</h3>
+                    <p>Find products for shine, strength, and scalp care.</p>
+                    <a href="/Vendora/html/routine.html?category=haircare" class="btn btn-primary btn-compact">Get started</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-section">
+            <p class="section-kicker">Partners</p>
+            <h2 class="section-title-sm">Join Our Supplier &amp; Delivery Network</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-card__media"><img src="/Vendora/images/Supplier.jpg" alt="Supplier"></div>
+                    <h3>I am a Supplier</h3>
+                    <a href="/Vendora/templates/partnership/apply.html?type=supplier" class="btn btn-secondary btn-compact">Apply Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__media"><img src="/Vendora/images/Delivery.jpg" alt="Delivery"></div>
+                    <h3>I am a Delivery Personnel</h3>
+                    <a href="/Vendora/templates/partnership/apply.html?type=delivery" class="btn btn-secondary btn-compact">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-section">
+            <div class="stats-band">
+                <div><strong>12+</strong><span>Curated products</span></div>
+                <div><strong>3</strong><span>Partner brands</span></div>
+                <div><strong>COD</strong><span>Pay on delivery</span></div>
+                <div><strong>LKR 350</strong><span>Flat delivery fee</span></div>
+            </div>
+        </div>
+
+        <div class="home-section">
+            <p class="section-kicker">Community</p>
+            <h2 class="section-title-sm">Real Feedback from Our Community</h2>
+            <div id="feedbackGrid" data-limit="3"></div>
+            <p class="text-center mt-2"><a href="/Vendora/html/feedback.html" class="btn btn-link">See More Feedback</a></p>
+        </div>
+
+        <div class="cta-band">
+            <div>
+                <p class="section-kicker">Support</p>
+                <h2>Need a hand with your order?</h2>
+                <p>Track a parcel, talk to support, or browse FAQs — we reply on working days.</p>
+            </div>
+            <a class="btn btn-primary" href="/Vendora/html/service.html">Contact support</a>
+        </div>
+    </section>
+    </main>
+
+    <footer id="siteFooter" class="site-footer footer" ></footer>
+</div>
+
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+<script src="/Vendora/js/feedback.js?v=2"></script>
+</body>
+</html>

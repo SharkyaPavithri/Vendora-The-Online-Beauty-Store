@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Checkout</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="guest-shell" data-page="checkout">
+<header class="header-grid" id="guestHeader"></header>
+<div class="container guest-content">
+    <h1 class="section-title-sm">Checkout</h1>
+    <div class="checkout-grid">
+        <form class="card" id="checkoutForm" novalidate>
+            <div id="checkoutGate" class="hidden">
+                <h3>Sign in to check out</h3>
+                <p>Your saved name, phone, and address are used for the order.</p>
+                <a class="btn btn-primary" id="checkoutLogin" href="/Vendora/login?next=/Vendora/templates/guest/checkout.html">Sign in</a>
+            </div>
+            <div id="checkoutBody">
+                <h3>Your account</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="fullName">Full name</label><input id="fullName" type="text" readonly class="input-readonly"></div>
+                    <div class="form-group"><label for="phone">Phone</label><input id="phone" type="tel" readonly class="input-readonly"></div>
+                    <div class="form-group col-span-2"><label for="address">Address</label><textarea id="address" rows="2" readonly class="input-readonly"></textarea></div>
+                </div>
+                <h3>Who is this order for?</h3>
+                <label class="shipping-option"><span><input type="radio" name="orderFor" value="self" checked> This order is for me</span></label>
+                <label class="shipping-option"><span><input type="radio" name="orderFor" value="other"> This order is for someone else</span></label>
+                <div id="otherFields" class="hidden">
+                    <div class="form-group"><label for="recipientName">Recipient name</label><input id="recipientName" type="text" autocomplete="name"></div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="buyerAddress">Your address</label>
+                            <textarea id="buyerAddress" rows="3" readonly class="input-readonly"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryAddress">Delivery address</label>
+                            <textarea id="deliveryAddress" rows="3" autocomplete="street-address"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="buyerPhone">Your phone</label>
+                            <input id="buyerPhone" type="tel" readonly class="input-readonly">
+                        </div>
+                        <div class="form-group">
+                            <label for="recipientPhone">Recipient phone</label>
+                            <input id="recipientPhone" type="tel" autocomplete="tel" placeholder="07XXXXXXXX">
+                        </div>
+                    </div>
+                </div>
+                <h3 class="mt-2">Payment</h3>
+                <label class="shipping-option"><span><input type="radio" name="pay" value="card" checked> Card payment</span></label>
+                <label class="shipping-option"><span><input type="radio" name="pay" value="cod"> Cash on delivery</span></label>
+                <div id="cardFields" class="form-grid">
+                    <div class="form-group"><label for="cardName">Name on card</label><input id="cardName" autocomplete="cc-name" placeholder="Name on card"></div>
+                    <div class="form-group"><label for="cardNumber">Card number</label><input id="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="16 digit card number" maxlength="19"></div>
+                    <div class="form-group"><label for="cardExpiry">Expiry</label><input id="cardExpiry" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
+                    <div class="form-group"><label for="cardCvv">CVV</label><input id="cardCvv" inputmode="numeric" autocomplete="cc-csc" placeholder="3 digits" maxlength="4"></div>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary">Place order</button></div>
+            </div>
+        </form>
+        <div class="card order-summary-card">
+            <h3>Summary</h3>
+            <div class="summary-row"><span>Items (0)</span><strong>Rs. 0</strong></div>
+            <div class="summary-row"><span>Delivery</span><strong>Rs. 0</strong></div>
+            <div class="total-row"><span>Total</span><strong>Rs. 0</strong></div>
+        </div>
+    </div>
+</div>
+<footer id="siteFooter" class="site-footer footer" ></footer>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>

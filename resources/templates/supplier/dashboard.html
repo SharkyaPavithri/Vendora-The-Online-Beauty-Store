@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendora | Supplier Dashboard</title>
+    <link rel="stylesheet" href="/Vendora/css/vendora.css?v=18">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="app-body">
+<div class="app-shell" data-app="supplier" data-page="dashboard">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+        <main class="page">
+            <section class="hero" aria-label="Supplier welcome banner">
+                <video id="heroVideo" muted loop playsinline>
+                    <source src="/Vendora/images/supplier-banner.mp4" type="video/mp4">
+                </video>
+            </section>
+            <h1 class="section-title-sm">Supplier Dashboard</h1>
+            <p class="text-muted">Manage your catalog, stock, and restock requests.</p>
+            <div class="stat-grid">
+                <div class="stat-card"><span class="stat-label">SKUs</span><strong class="stat-value" data-stat="skus">—</strong></div>
+                <div class="stat-card"><span class="stat-label">Units on hand</span><strong class="stat-value" data-stat="units">—</strong></div>
+                <div class="stat-card"><span class="stat-label">Pending restock</span><strong class="stat-value" data-stat="pendingRestock">—</strong></div>
+            </div>
+            <div class="quick-links mt-2">
+                <a href="my_products.html" class="quick-link-card"><i class="fas fa-boxes-stacked"></i><span>My Products</span></a>
+                <a href="restock.html" class="quick-link-card"><i class="fas fa-dolly"></i><span>Restock</span></a>
+                <a href="notification.html" class="quick-link-card"><i class="fas fa-bell"></i><span>Notifications</span></a>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="/Vendora/js/vendora-api.js"></script>
+<script src="/Vendora/js/vendora-store.js"></script>
+<script src="/Vendora/js/vendora-ui.js?v=6"></script>
+<script src="/Vendora/js/template-app.js?v=11"></script>
+<script src="/Vendora/js/vendora-pages.js?v=8"></script>
+<script src="/Vendora/js/main.js"></script>
+</body>
+</html>
