@@ -2,6 +2,8 @@
 
 Beauty e-commerce storefront with admin, supplier, and delivery panels.
 
+Open http://localhost:8080/Vendora.
+
 ## Run
 
 Requires **Java 17+** and **Maven**.
